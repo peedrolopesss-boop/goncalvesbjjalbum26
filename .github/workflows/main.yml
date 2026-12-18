@@ -10,24 +10,33 @@ permissions:
 jobs:
   extrair:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Baixar repositorio
+      - name: Baixar repositorio da branch assets
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: assets
+          path: projeto
 
-      - name: Extrair ZIP
+      - name: Verificar e extrair ZIP
         run: |
-          mkdir -p extraido
-          unzip -o album2026.zip -d extraido
+          test -f projeto/album2026.zip
+          unzip -t projeto/album2026.zip
+          mkdir -p /tmp/album2026
+          unzip -o projeto/album2026.zip -d /tmp/album2026
 
-      - name: Publicar arquivos extraidos
+      - name: Preparar arquivos
+        run: |
+          mkdir -p projeto/album2026-extraido
+          cp -a /tmp/album2026/. projeto/album2026-extraido/
+
+      - name: Criar branch e publicar
+        working-directory: projeto
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b album-extraido
-          cp -a extraido/. .
-          rm -rf extraido
-          git add -A
+          BRANCH="album2026-extraido-${GITHUB_RUN_ID}"
+          git switch -c "$BRANCH"
+          git add album2026-extraido/
           git commit -m "Extrai arquivos do album 2026"
-          git push origin album-extraido
+          git push origin "$BRANCH"
