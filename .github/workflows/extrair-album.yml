@@ -1,0 +1,33 @@
+
+name: Extrair album 2026
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: assets
+
+      - name: Extrair ZIP
+        run: |
+          mkdir -p extraido
+          unzip -o album2026.zip -d extraido
+
+      - name: Publicar arquivos extraidos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b album-extraido
+          cp -a extraido/. .
+          rm -rf extraido
+          git add -A
+          git commit -m "Extrai arquivos do album 2026"
+          git push origin album-extraido
