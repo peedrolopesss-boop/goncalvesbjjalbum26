@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="description" content="Álbuns de graduação Gonçalves Brazilian Jiu-Jitsu.">
+  <title>Gonçalves BJJ | Álbuns de Graduação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Gonçalves BJJ início"><span class="brand-mark">GBJJ</span><span><b>GONÇALVES</b><small>BRAZILIAN JIU-JITSU</small></span></a>
+    <div class="top-actions"><span class="top-note">MEMÓRIAS • DISCIPLINA • EVOLUÇÃO</span><button class="admin-open" id="adminOpen">ADMIN</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-video"><video id="brandVideo" autoplay muted loop playsinline preload="metadata"><source src="assets/logo-loop.mp4" type="video/mp4"></video></div>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">GONÇALVES BRAZILIAN JIU-JITSU</p>
+        <h1>Cada faixa conta<br><em>uma história.</em></h1>
+        <p class="intro">Registros de dedicação, superação e conquistas dos nossos alunos.</p>
+        <a class="scroll-link" href="#albums">EXPLORE OS ÁLBUNS <span>↓</span></a>
+      </div>
+      <div class="hero-index">01 <i></i> 02</div>
+    </section>
+
+    <section class="albums-section" id="albums">
+      <div class="section-heading"><div><p class="eyebrow">NOSSA JORNADA</p><h2>Álbuns de <em>graduação</em></h2></div><p class="section-side">Momentos que merecem<br>ser lembrados.</p></div>
+      <div class="album-grid">
+        <button class="album-card" data-album="kids">
+          <span class="book book-kids"><span class="book-spine"></span><span class="cover-content"><img class="cover-logo-img" src="assets/goncalves-logo.png" alt="Gonçalves Brazilian Jiu-Jitsu"><span class="cover-rule"></span><strong>GRADUAÇÃO<br>KIDS</strong><small>GONÇALVES BJJ</small></span></span>
+          <span class="card-caption"><span><b>Graduação Kids</b><small>Pequenos grandes passos</small></span><span class="arrow">↗</span></span>
+        </button>
+        <button class="album-card" data-album="adultos">
+          <span class="book book-adultos"><span class="book-spine"></span><span class="cover-content"><img class="cover-logo-img" src="assets/goncalves-logo.png" alt="Gonçalves Brazilian Jiu-Jitsu"><span class="cover-rule"></span><strong>GRADUAÇÃO<br>ADULTOS</strong><small>GONÇALVES BJJ</small></span></span>
+          <span class="card-caption"><span><b>Graduação Adultos</b><small>Constância que constrói conquistas</small></span><span class="arrow">↗</span></span>
+        </button>
+      </div>
+    </section>
+    <footer><span>GONÇALVES BJJ</span><span>QUEM AMA TAMBÉM AMASSA.</span><span>© 2026</span></footer>
+  </main>
+
+  <section class="reader" id="reader" aria-hidden="true">
+    <div class="reader-top"><button class="back-button" id="closeReader">← <span>Álbuns</span></button><div class="reader-title" id="readerTitle">GRADUAÇÃO</div><div class="reader-count" id="readerCount">00 / 00</div></div>
+    <div class="reader-stage">
+      <button class="nav-arrow prev" id="prevPage" aria-label="Página anterior">‹</button>
+      <div class="open-book" id="openBook"><div class="book-page left-page" id="leftPage"></div><div class="book-page right-page" id="rightPage"></div></div>
+      <button class="nav-arrow next" id="nextPage" aria-label="Próxima página">›</button>
+    </div>
+    <div class="reader-bottom"><span>DESLIZE, ARRASTE OU USE AS SETAS</span><div class="reader-tools"><button id="downloadAlbum" class="album-download">↓ BAIXAR ÁLBUM ZIP</button><div class="dots" id="pageDots"></div></div></div>
+  </section>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="closeLightbox">×</button><img id="largePhoto" alt="Foto ampliada"><a id="downloadPhoto" class="download-button" href="#" download>↓ Baixar foto original</a></div>
+  <section class="admin-panel" id="adminPanel" aria-hidden="true">
+  <div class="admin-box"><div class="admin-head"><div><p class="eyebrow">ÁREA RESTRITA</p><h2>Publicação dos álbuns</h2></div><button id="adminClose" class="admin-close">×</button></div>
+    <div id="adminLogin"><p>Digite a senha administrativa para organizar as fotos.</p><input id="adminPassword" type="password" placeholder="Senha administrativa"><button id="adminEnter" class="admin-primary">Entrar</button><small>Senha inicial desta versão: <b>2468</b>. Altere no app.js antes de divulgar.</small></div>
+    <div id="adminContent" hidden><div class="admin-tabs"><button data-admin-album="adultos" class="selected">Adultos</button><button data-admin-album="kids">Kids</button></div><p class="admin-help">Marque somente as imagens que deseja publicar. A seleção fica salva neste navegador.</p><div class="admin-tools"><button id="selectAll">Selecionar todas</button><button id="selectNone">Limpar seleção</button><select id="adminLayout"><option value="auto">Layout automático</option><option value="one">1 foto por página</option><option value="two">2 fotos por página</option><option value="four">4 fotos por página</option></select></div><div id="adminPhotos" class="admin-photos"></div><button id="savePublication" class="admin-primary">Salvar publicação</button><small class="admin-warning">Atenção: nesta versão, as configurações administrativas ficam no armazenamento deste navegador. Para administrar de outros aparelhos, será necessário ativar armazenamento persistente no Worker (D1/KV) e autenticação no servidor.</small></div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body></html>
