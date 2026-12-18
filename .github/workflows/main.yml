@@ -14,7 +14,7 @@ jobs:
       - name: Baixar repositorio
         uses: actions/checkout@v4
         with:
-          ref: assets
+          ref: main
 
       - name: Extrair ZIP
         run: |
